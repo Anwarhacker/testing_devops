@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: testing-devops-ingress
+  namespace: testing-devops
+  labels:
+    app: testing-devops
+  annotations:
+    # Uncomment and configure based on your ingress controller
+    # For nginx ingress controller:
+    # kubernetes.io/ingress.class: "nginx"
+    # nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    
+    # For AWS ALB ingress controller:
+    # kubernetes.io/ingress.class: "alb"
+    # alb.ingress.kubernetes.io/scheme: "internet-facing"
+    # alb.ingress.kubernetes.io/target-type: "ip"
+    
+    # For GKE ingress:
+    # kubernetes.io/ingress.class: "gce"
+spec:
+  rules:
+  - host: your-domain.com  # Replace with your actual domain
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: testing-devops-service
+            port:
+              number: 80
+  # Uncomment for HTTPS with cert-manager
+  # tls:
+  # - hosts:
+  #   - your-domain.com
+  #   secretName: testing-devops-tls
